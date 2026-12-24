@@ -11995,6 +11995,7 @@
   "f706aecb14cff5d5": ["입력: ", ["tokens"], ", ", ["cached"], " 캐시됨"],
   "4dfea773d58f15a8": ["입력: ", ["tokens"]],
   "a9de1f058a7e1f55": ["출력: ", ["tokens"]],
+  "5b8f3bbdadbdf694": [["tokens"], "에서 자동 압축"],
   "eaf3beb8101eccd9": "선택한 항목 없음",
   "a1cf50ddc345b7f3": "보관된 스레드 검색",
   "7396d44bd1e6a2d7": "검색어 지우기",

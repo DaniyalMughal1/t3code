@@ -12221,6 +12221,7 @@
   "f706aecb14cff5d5": ["Input: ", ["tokens"], ", ", ["cached"], " cached"],
   "4dfea773d58f15a8": ["Input: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Output: ", ["tokens"]],
+  "5b8f3bbdadbdf694": ["Auto-compacts at ", ["tokens"]],
   "eaf3beb8101eccd9": "None selected",
   "a1cf50ddc345b7f3": "Search archived threads",
   "7396d44bd1e6a2d7": "Clear search",

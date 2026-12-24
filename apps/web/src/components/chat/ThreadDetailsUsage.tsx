@@ -362,6 +362,29 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
   const m = useMessages();
   const locale = useFormattingLocale();
   const usedTokens = formatContextWindowTokens(usage.usedTokens, locale);
+  // The tooltip's details in short form: NVDA splits lines longer than 100 characters.
+  const spokenDetails: string[] = [];
+  if (maxTokens !== null) {
+    const max = formatContextWindowTokens(maxTokens, locale);
+    spokenDetails.push(gt`${{ used: usedTokens }} of ${{ max }} tokens`);
+  }
+  if (inputTokens !== null) {
+    const tokens = formatContextWindowTokens(inputTokens, locale);
+    if (cachedInputTokens !== null && cachedInputTokens > 0 && inputTokens > 0) {
+      const cached = (cachedInputTokens / inputTokens).toLocaleString(locale, { style: "percent" });
+      spokenDetails.push(gt`Input: ${{ tokens }}, ${{ cached }} cached`);
+    } else {
+      spokenDetails.push(gt`Input: ${{ tokens }}`);
+    }
+  }
+  if (outputTokens !== null) {
+    const tokens = formatContextWindowTokens(outputTokens, locale);
+    spokenDetails.push(gt`Output: ${{ tokens }}`);
+  }
+  if (threshold !== null && threshold > 0) {
+    const tokens = formatContextWindowTokens(threshold, locale);
+    spokenDetails.push(gt`Auto-compacts at ${{ tokens }}`);
+  }
   return (
     <ThreadDetailsSection
       headingId="thread-details-context-heading"
@@ -382,6 +405,7 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
               : usedTokens
           }
           ariaValue={used !== null ? gt`${{ used }}% used` : gt`${{ usedTokens }} tokens used`}
+          description={spokenDetails}
           tooltip={
             <>
               <span className="text-foreground">
@@ -633,15 +657,23 @@ export function UsageRow({
           opensUsage ? (
             <Link to="/usage" onClick={openUsageLimits} {...rowProps} />
           ) : (
-            <div tabIndex={0} {...rowProps} />
+            // NVDA browse mode ignores a label on an element without a role.
+            <div tabIndex={0} role="img" {...rowProps} />
           )
         }
       >
-        <span className="max-w-28 truncate text-muted-foreground group-hover:text-foreground">
+        {/* The row's label says all of this; exposed text would be read in its place. */}
+        <span
+          aria-hidden
+          className="max-w-28 truncate text-muted-foreground group-hover:text-foreground"
+        >
           {label}
         </span>
         {fill !== null ? (
-          <span className="relative h-[3px] rounded-full bg-muted-foreground/30 dark:bg-muted-foreground/20 forced-colors:outline">
+          <span
+            aria-hidden
+            className="relative h-[3px] rounded-full bg-muted-foreground/30 dark:bg-muted-foreground/20 forced-colors:outline"
+          >
             {fill > 0 ? (
               <span
                 className={cn(
@@ -660,7 +692,6 @@ export function UsageRow({
             ) : null}
             {tick !== null ? (
               <span
-                aria-hidden
                 className="absolute -top-[3px] h-[9px] w-px -translate-x-1/2 bg-foreground/75"
                 style={{ left: `clamp(0.5px, ${tick}%, calc(100% - 0.5px))` }}
               />
@@ -668,6 +699,7 @@ export function UsageRow({
           </span>
         ) : null}
         <span
+          aria-hidden
           className={cn(
             // Text-only rows span the bar column so they never widen the shared value column.
             "text-end font-medium whitespace-nowrap tabular-nums",

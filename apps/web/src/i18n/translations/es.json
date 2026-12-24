@@ -12751,6 +12751,7 @@
   "f706aecb14cff5d5": ["Entrada: ", ["tokens"], ", ", ["cached"], " en caché"],
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Salida: ", ["tokens"]],
+  "5b8f3bbdadbdf694": ["Compactación automática a los ", ["tokens"]],
   "eaf3beb8101eccd9": "Ninguna opción seleccionada",
   "a1cf50ddc345b7f3": "Buscar hilos archivados",
   "7396d44bd1e6a2d7": "Borrar búsqueda",

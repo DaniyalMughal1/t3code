@@ -11782,6 +11782,7 @@
   "f706aecb14cff5d5": ["输入：", ["tokens"], ", ", ["cached"], " 已缓存"],
   "4dfea773d58f15a8": ["输入：", ["tokens"]],
   "a9de1f058a7e1f55": ["输出：", ["tokens"]],
+  "5b8f3bbdadbdf694": [["tokens"], " 时自动压缩"],
   "eaf3beb8101eccd9": "未选择任何选项",
   "a1cf50ddc345b7f3": "搜索已归档的会话",
   "7396d44bd1e6a2d7": "清除搜索",

@@ -187,6 +187,20 @@ export function ThreadDetailsMachineLoad({
   const cpuTone = toneOf(pressure?.cpu);
   const ioTone = toneOf(pressure?.io);
   const ioDetail = gt`Some tasks are waiting for disk reads or writes.`;
+  const cpuDetail =
+    cpuTone === null
+      ? gt`${plural(
+          { count: snapshot.cpuCount },
+          {
+            one: part`${{ count: snapshot.cpuCount }} CPU`,
+            other: part`${{ count: snapshot.cpuCount }} CPUs`,
+          },
+        )}`
+      : gt`Some tasks are waiting for a free CPU.`;
+  const memoryDetail =
+    pressure?.memory === undefined || pressure.memory === "none"
+      ? gt`${{ available: formatBytes(snapshot.availableMemoryBytes) }} available`
+      : gt`Agents keep waiting while the system frees up memory.`;
   return (
     <ThreadDetailsSection
       headingId="thread-details-machine-load-heading"
@@ -205,19 +219,8 @@ export function ThreadDetailsMachineLoad({
               ? gt`Unavailable`
               : `${percentOf(snapshot.cpuUtilization)}%`
           }
-          tooltip={
-            <span className="text-foreground">
-              {cpuTone === null
-                ? gt`${plural(
-                    { count: snapshot.cpuCount },
-                    {
-                      one: part`${{ count: snapshot.cpuCount }} CPU`,
-                      other: part`${{ count: snapshot.cpuCount }} CPUs`,
-                    },
-                  )}`
-                : gt`Some tasks are waiting for a free CPU.`}
-            </span>
-          }
+          description={[cpuDetail]}
+          tooltip={<span className="text-foreground">{cpuDetail}</span>}
         />
         <UsageRow
           label={gt({ context: "machine load row label" })`Memory`}
@@ -227,13 +230,8 @@ export function ThreadDetailsMachineLoad({
           tone={toneOf(pressure?.memory)}
           muted
           value={`${formatBytes(usedMemory)} / ${formatBytes(snapshot.totalMemoryBytes)}`}
-          tooltip={
-            <span className="text-foreground">
-              {pressure?.memory === undefined || pressure.memory === "none"
-                ? gt`${{ available: formatBytes(snapshot.availableMemoryBytes) }} available`
-                : gt`Agents keep waiting while the system frees up memory.`}
-            </span>
-          }
+          description={[memoryDetail]}
+          tooltip={<span className="text-foreground">{memoryDetail}</span>}
         />
         {storage !== null ? (
           <UsageRow
